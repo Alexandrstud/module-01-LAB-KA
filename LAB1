@@ -1,0 +1,86 @@
+package module1;
+
+import java.util.ArrayList;
+import java.util.List;
+
+abstract class Employee {
+    protected String name;
+    protected int id;
+    protected String position;
+
+    public Employee(String name, int id, String position) {
+        this.name = name;
+        this.id = id;
+        this.position = position;
+    }
+
+    public abstract double calculateSalary();
+}
+
+class Worker extends Employee {
+    private double hourlyRate;
+    private int hoursWorked;
+
+    public Worker(String name, int id, double hourlyRate, int hoursWorked) {
+        super(name, id, "Worker");
+        this.hourlyRate = hourlyRate;
+        this.hoursWorked = hoursWorked;
+    }
+
+    @Override
+    public double calculateSalary() {
+        return hourlyRate * hoursWorked;
+    }
+}
+
+class Manager extends Employee {
+    private double fixedSalary;
+    private double bonus;
+
+    public Manager(String name, int id, double fixedSalary, double bonus) {
+        super(name, id, "Manager");
+        this.fixedSalary = fixedSalary;
+        this.bonus = bonus;
+    }
+
+    @Override
+    public double calculateSalary() {
+        return fixedSalary + bonus;
+    }
+}
+
+public class EmployeeSystem {
+    private List<Employee> employees = new ArrayList<>();
+
+    public void addEmployee(Employee e) {
+        employees.add(e);
+        System.out.println("Added: " + e.name + ", Position: " + e.position);
+    }
+
+    public void showSalaries() {
+        for (Employee e : employees) {
+            System.out.printf("ID: %d, Name: %s, Position: %s, Salary: %.2f\n",
+                    e.id, e.name, e.position, e.calculateSalary());
+        }
+    }
+
+    public static void main(String[] args) {
+        EmployeeSystem system = new EmployeeSystem();
+
+        // Создаем сотрудников
+        Worker worker1 = new Worker("Иван Иванов", 1, 500, 160);
+        Worker worker2 = new Worker("Петр Петров", 2, 450, 150);
+        Manager manager1 = new Manager("Сергей Сергеев", 3, 30000, 5000);
+        Manager manager2 = new Manager("Анна Антонова", 4, 35000, 7000);
+
+        // Добавляем сотрудников в систему
+        system.addEmployee(worker1);
+        system.addEmployee(worker2);
+        system.addEmployee(manager1);
+        system.addEmployee(manager2);
+
+        // Показываем зарплаты
+        System.out.println("\nСписок сотрудников и их зарплаты:");
+        system.showSalaries();
+    }
+}
